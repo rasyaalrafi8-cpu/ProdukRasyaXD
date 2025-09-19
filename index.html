@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Produk - Panel Bot WhatsApp & Layanan Sosial Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #ff9900;
+            text-shadow: 0 0 10px rgba(255, 153, 0, 0.7),
+                         0 0 20px rgba(255, 153, 0, 0.5),
+                         0 0 30px rgba(255, 153, 0, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 153, 0, 0.7),
+                             0 0 20px rgba(255, 153, 0, 0.5),
+                             0 0 30px rgba(255, 153, 0, 0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(255, 153, 0, 0.8),
+                             0 0 25px rgba(255, 153, 0, 0.6),
+                             0 0 35px rgba(255, 153, 0, 0.4);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .fire-container {
+            position: relative;
+            height: 30px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .fire {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 30px;
+            background-image: 
+                radial-gradient(ellipse at bottom, transparent 30%, #ff5722 70%),
+                radial-gradient(ellipse at center, #ffeb3b 10%, #ff9800 40%, #ff5722 70%);
+            background-blend-mode: screen;
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: fireAnimation 1.5s infinite alternate;
+        }
+
+        @keyframes fireAnimation {
+            0% {
+                height: 25px;
+                width: 190px;
+                filter: blur(5px);
+            }
+            100% {
+                height: 35px;
+                width: 210px;
+                filter: blur(8px);
+            }
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3),
+                        -3px -3px 10px rgba(255, 255, 255, 0.05);
+        }
+
+        .category-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(145deg, #ff5722, #ff9800);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(145deg, #ff5722, #ff9800);
+            box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.3),
+                        inset -3px -3px 5px rgba(255, 255, 255, 0.05);
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.4),
+                        -5px -5px 10px rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(5deg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+            box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.5),
+                        -8px -8px 15px rgba(255, 255, 255, 0.08);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 153, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #ff9800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .product-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff9800, transparent);
+        }
+
+        .product-list {
+            list-style: none;
+        }
+
+        .product-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-size: 1rem;
+        }
+
+        .product-price {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .whatsapp-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(145deg, #25D366, #128C7E);
+            color: white;
+            text-align: center;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .channel-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(145deg, #5865F2, #4551c4);
+            color: white;
+            text-align: center;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .channel-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h1>Daftar Produk & Layanan</h1>
+            <p class="subtitle">Panel Bot WhatsApp & Layanan Sosial Media Terbaik</p>
+            <div class="fire-container">
+                <div class="fire"></div>
+            </div>
+        </header>
+
+        <div class="categories">
+            <button class="category-btn active">Semua Produk</button>
+            <button class="category-btn">Panel WhatsApp</button>
+            <button class="category-btn">Layanan Instagram</button>
+            <button class="category-btn">Layanan TikTok</button>
+            <button class="category-btn">Layanan Lainnya</button>
+        </div>
+
+        <div class="products-container">
+            <!-- Panel Bot WhatsApp -->
+            <div class="product-card">
+                <h2 class="product-title">Panel Bot WhatsApp</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">RAM 4GB</span>
+                        <span class="product-price">Rp 4K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM 5GB</span>
+                        <span class="product-price">Rp 5K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM 6GB</span>
+                        <span class="product-price">Rp 6K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM 7GB</span>
+                        <span class="product-price">Rp 7K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM 8GB</span>
+                        <span class="product-price">Rp 8K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM 9GB</span>
+                        <span class="product-price">Rp 9K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">RAM UNLIMITED</span>
+                        <span class="product-price">Rp 10K</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Likes Instagram -->
+            <div class="product-card">
+                <h2 class="product-title">Likes Instagram</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">100 LIKE</span>
+                        <span class="product-price">Rp 2.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">200 LIKE</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">300 LIKE</span>
+                        <span class="product-price">Rp 4.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">400 LIKE</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">500 LIKE</span>
+                        <span class="product-price">Rp 6.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">1.000 LIKE</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Views Instagram -->
+            <div class="product-card">
+                <h2 class="product-title">Views Instagram</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">1.000 VIEW</span>
+                        <span class="product-price">Rp 2.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">2.000 VIEW</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">3.000 VIEW</span>
+                        <span class="product-price">Rp 4.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">5.000 VIEW</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">10.000 VIEW</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Followers Instagram -->
+            <div class="product-card">
+                <h2 class="product-title">Followers Instagram</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">100 FOLL</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">200 FOLL</span>
+                        <span class="product-price">Rp 6.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">300 FOLL</span>
+                        <span class="product-price">Rp 9.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">400 FOLL</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">500 FOLL</span>
+                        <span class="product-price">Rp 14.500</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">1.000 FOLL</span>
+                        <span class="product-price">Rp 25.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Likes TikTok -->
+            <div class="product-card">
+                <h2 class="product-title">Likes TikTok</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">100 LIKE</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">200 LIKE</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">300 LIKE</span>
+                        <span class="product-price">Rp 7.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">400 LIKE</span>
+                        <span class="product-price">Rp 9.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">500 LIKE</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">1.000 LIKE</span>
+                        <span class="product-price">Rp 20.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Views TikTok -->
+            <div class="product-card">
+                <h2 class="product-title">Views TikTok</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">10.000 VIEW</span>
+                        <span class="product-price">Rp 2.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">20.000 VIEW</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">30.000 VIEW</span>
+                        <span class="product-price">Rp 4.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">50.000 VIEW</span>
+                        <span class="product-price">Rp 6.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">100.000 VIEW</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Followers TikTok -->
+            <div class="product-card">
+                <h2 class="product-title">Followers TikTok</h2>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">100 FOLL</span>
+                        <span class="product-price">Rp 4.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">200 FOLL</span>
+                        <span class="product-price">Rp 8.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">300 FOLL</span>
+                        <span class="product-price">Rp 11.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">400 FOLL</span>
+                        <span class="product-price">Rp 13.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">500 FOLL</span>
+                        <span class="product-price">Rp 15.000</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">1.000 FOLL</span>
+                        <span class="product-price">Rp 30.000</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Sewa Bot WhatsApp -->
+            <div class="product-card">
+                <h2 class="product-title">Sewa Bot WhatsApp</h2>
+                <h3 class="product-subtitle">Sewa Bot Push Kontak</h3>
+                <ul class="product-list">
+                    <li class="product-item">
+                        <span class="product-name">1 HARI</span>
+                        <span class="product-price">Rp 3K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class="product-name">2 HARI</span>
+                        <span class="product-price">Rp 5K</span>
+                    </li>
+                    <li class="product-item">
+                        <span class=
